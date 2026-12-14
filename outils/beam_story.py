@@ -23,14 +23,14 @@ COND = {'NEW': 2.0, 'LIKE_NEW': 1.6, 'GOOD': 1.0, 'FAIR': 0.3}
 COND_FR = {'NEW': 'Neuf', 'LIKE_NEW': 'Comme neuf', 'GOOD': 'Bon état', 'FAIR': 'État correct'}
 now = datetime.datetime.now(datetime.timezone.utc)
 EXCLUDE = set(x.strip() for x in os.environ.get('BEAM_EXCLUDE', '').split(',') if x.strip())
-# Historique : on n'affiche pas un article déjà mis en avant dans les 21 derniers jours (pepites/AAAA-MM-JJ/ids.txt)
+# Historique : on n'affiche pas un article déjà mis en avant dans les 60 derniers jours (pepites/AAAA-MM-JJ/ids.txt)
 HIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'pepites')
 if os.path.isdir(HIST):
     for d in os.listdir(HIST):
         try: dd = datetime.date.fromisoformat(d)
         except ValueError: continue
         f = os.path.join(HIST, d, 'ids.txt')
-        if dd != TODAY and 0 < (TODAY - dd).days <= 21 and os.path.exists(f):
+        if dd != TODAY and 0 < (TODAY - dd).days <= 60 and os.path.exists(f):
             EXCLUDE |= set(x.strip() for x in open(f).read().split() if x.strip())
 
 def score(it):

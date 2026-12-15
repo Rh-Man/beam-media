@@ -49,7 +49,7 @@ def score(it):
 
 def nice_size(sz):
     sz = (sz or '').strip()
-    if not sz or sz.lower() in ('standard', 'unique', '-', 'x'): return ''
+    if not sz or sz.lower() in ('standard', 'unique', '-', 'x', 'none', 'null', 'n/a', 'na', 'undefined'): return ''
     if re.search(r'tou[ts]', sz.lower()): return ''
     nums = re.findall(r'\d+', sz)
     if len(nums) >= 2 and nums[0] == nums[-1]: return nums[0]
